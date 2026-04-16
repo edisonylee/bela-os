@@ -1,0 +1,26 @@
+app = "bela-os"
+primary_region = "atl"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[mounts]
+  source = "bela_data"
+  destination = "/data"
+
+[env]
+  NODE_ENV = "production"
+  DATABASE_PATH = "/data/bela.db"
+  PORT = "3000"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
